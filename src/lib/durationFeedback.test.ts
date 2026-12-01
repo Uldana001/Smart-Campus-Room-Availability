@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { checkAvailability } from './availability';
 import { SAMPLE_ROOMS } from '../data';
+import { mapReasonsToCodes } from './llm/explain';
 
 const ROOM_B = SAMPLE_ROOMS.find((room) => room.id === 'room-b')!;
 
@@ -35,5 +36,8 @@ describe('duration feedback (Issue #1 and #2)', () => {
     const before = JSON.stringify(SAMPLE_ROOMS);
     checkAvailability(ROOM_B, { roomId: 'room-b', start: 700, end: 821, currentTime: 540 });
     expect(JSON.stringify(SAMPLE_ROOMS)).toBe(before);
+  });
+    it('new message still maps to the TOO_LONG reason code', () => {
+    expect(mapReasonsToCodes([durationMessage(121)])).toEqual(['TOO_LONG']);
   });
 });
