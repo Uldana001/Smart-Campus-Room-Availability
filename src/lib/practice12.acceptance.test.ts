@@ -32,7 +32,7 @@ describe('checkAvailability acceptance (T1-T8)', () => {
   it('T5: rejects a 121-minute booking with exactly the duration reason', () => {
     const result = checkAvailability(ROOM_A, { roomId: 'room-a', start: 700, end: 821, currentTime: 540 });
     expect(result.available).toBe(false);
-    expect(result.reasons).toEqual(['Booking duration cannot exceed 120 minutes.']);
+    expect(result.reasons).toEqual(['Booking duration cannot exceed 120 minutes (requested: 121 minutes).']);
   });
 
   it('T6: rejects a start before current time with exactly the current-time reason', () => {

@@ -25,8 +25,11 @@ export function checkAvailability(
     reasons.push('Start time must be after the current time.');
   }
 
-  if (end - start > MAX_DURATION_MINUTES) {
-    reasons.push(`Booking duration cannot exceed ${MAX_DURATION_MINUTES} minutes.`);
+  const duration = end - start;
+  if (duration > MAX_DURATION_MINUTES) {
+    reasons.push(
+      `Booking duration cannot exceed ${MAX_DURATION_MINUTES} minutes (requested: ${duration} minutes).`
+    );
   }
 
   if (room.blocked) {

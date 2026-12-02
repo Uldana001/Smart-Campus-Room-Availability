@@ -83,7 +83,7 @@ describe('checkAvailability', () => {
     const room = makeRoom();
     const result = checkAvailability(room, { roomId: 'room-a', start: 600, end: 721, currentTime: 540 });
     expect(result.available).toBe(false);
-    expect(result.reasons).toContain('Booking duration cannot exceed 120 minutes.');
+    expect(result.reasons).toContain('Booking duration cannot exceed 120 minutes (requested: 121 minutes).');
   });
 
   it('reports the blocked reason for a blocked room (AC3)', () => {
